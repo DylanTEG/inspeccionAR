@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0E1116">
+
+    <!-- Etapa 1: camara en vivo + overlay de marcas (etapa 3) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.dylan.inspeccionar.OverlayView
+            android:id="@+id/overlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:gravity="center"
+            android:padding="12dp"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:text="Apuntá el láser y tocá Capturar" />
+    </FrameLayout>
+
+    <!-- Controles -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#171B22"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button android:id="@+id/btnRojo" android:layout_width="36dp" android:layout_height="36dp"
+                android:background="@drawable/dot_rojo" android:layout_marginEnd="8dp" android:text=""/>
+            <Button android:id="@+id/btnAmarillo" android:layout_width="36dp" android:layout_height="36dp"
+                android:background="@drawable/dot_amarillo" android:layout_marginEnd="8dp" android:text=""/>
+            <Button android:id="@+id/btnVerde" android:layout_width="36dp" android:layout_height="36dp"
+                android:background="@drawable/dot_verde" android:layout_marginEnd="8dp" android:text=""/>
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:textColor="#8992A3"
+                android:textSize="12sp"
+                android:text="Cámara no iniciada" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnCapturar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#FF3B3B"
+            android:textColor="#FFFFFF"
+            android:text="Capturar marca" />
+    </LinearLayout>
+
+    <!-- Etapa 3: registro de observaciones -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMarcas"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:background="#0E1116" />
+
+</LinearLayout>
